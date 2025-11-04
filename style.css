@@ -1,0 +1,122 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Background */
+body {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Feedback Form Container */
+form {
+  background: #fff;
+  padding: 25px 35px;
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+  width: 380px;           /* same width */
+  max-height: 90vh;       /* limits vertical height */
+  overflow-y: auto;       /* scrolls if content too tall */
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+/* Form Title */
+h1 {
+  color: #333;
+  margin-bottom: 15px;
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* Label Styles */
+label {
+  display: block;
+  text-align: left;
+  margin-bottom: 6px;
+  color: #444;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+/* Input Fields */
+input[type="text"],
+input[type="email"],
+input[type="datetime-local"],
+select,
+textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+  margin-bottom: 10px;
+  transition: all 0.3s ease;
+}
+
+/* Focus Effect */
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: #764ba2;
+  box-shadow: 0 0 4px rgba(118, 75, 162, 0.3);
+  outline: none;
+}
+
+/* Radio Buttons */
+input[type="radio"] {
+  margin-right: 5px;
+}
+
+/* Button */
+button {
+  background: #667eea;
+  color: white;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 5px;
+  transition: background 0.3s ease;
+}
+
+button:hover {
+  background: #5a67d8;
+}
+
+/* Textarea */
+textarea {
+  resize: none;
+  height: 70px;
+}
+
+/* Scrollbar for smaller viewports */
+form::-webkit-scrollbar {
+  width: 6px;
+}
+
+form::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 10px;
+}
+
+/* Responsive Design */
+@media (max-width: 420px) {
+  form {
+    width: 90%;
+    padding: 20px 25px;
+  }
+  h1 {
+    font-size: 22px;
+  }
+}

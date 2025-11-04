@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rate Your Experience</title>
+  <style>
+    /* Same CSS as before but with mobile enhancements */
+    body {
+      background: radial-gradient(circle at top left, #764ba2, #667eea);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      color: #fff;
+      font-family: "Poppins", sans-serif;
+    }
+    
+    .rating-container {
+      background: rgba(141, 2, 176, 0.15);
+      backdrop-filter: blur(20px);
+      padding: 30px;
+      border-radius: 25px;
+      text-align: center;
+      width: 100%;
+      max-width: 350px;
+    }
+    
+    .stars {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin: 25px 0;
+    }
+    
+    .star {
+      font-size: 40px;
+      color: rgba(255, 255, 255, 0.4);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    
+    .star.active {
+      color: #ffd166;
+      transform: scale(1.2);
+    }
+    
+    button {
+      background: linear-gradient(90deg, #9509c0, #118ab2);
+      border: none;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 16px;
+      cursor: pointer;
+      width: 100%;
+      min-height: 44px;
+      touch-action: manipulation;
+    }
+  </style>
+</head>
+<body>
+  <div class="rating-container">
+    <h2>How Was Your Experience?</h2>
+    <div class="stars">
+      <span class="star" data-value="1">★</span>
+      <span class="star" data-value="2">★</span>
+      <span class="star" data-value="3">★</span>
+      <span class="star" data-value="4">★</span>
+      <span class="star" data-value="5">★</span>
+    </div>
+    <p id="feedback-text"></p>
+    <button id="submitRating">Submit Rating</button>
+  </div>
+
+  <script>
+    // Simplified and mobile-optimized JavaScript
+    const stars = document.querySelectorAll('.star');
+    const feedbackText = document.getElementById('feedback-text');
+    const submitBtn = document.getElementById('submitRating');
+    let selectedRating = 0;
+
+    // Mobile & Desktop dono ke liye perfect
+    stars.forEach(star => {
+      // Click for both desktop and mobile
+      star.addEventListener('click', handleStarClick);
+      
+      // Touch specifically for mobile
+      star.addEventListener('touchstart', handleStarClick);
+    });
+
+    function handleStarClick(e) {
+      e.preventDefault();
+      selectedRating = parseInt(this.dataset.value);
+      
+      stars.forEach((s, index) => {
+        const shouldBeActive = index < selectedRating;
+        s.classList.toggle('active', shouldBeActive);
+        s.style.color = shouldBeActive ? '#ffd166' : 'rgba(255,255,255,0.4)';
+      });
+      
+      feedbackText.textContent = `You rated us ${selectedRating} star${selectedRating > 1 ? 's' : ''}!`;
+      feedbackText.style.color = '#dccfe6';
+    }
+
+    submitBtn.addEventListener('click', () => {
+      if (selectedRating === 0) {
+        feedbackText.textContent = "Please select a star rating ⭐";
+        feedbackText.style.color = "#ff6b6b";
+        return;
+      }
+      feedbackText.textContent = "Thank you for your Feedback! ❤️";
+      setTimeout(() => {
+        window.location.href = "index.html";
+      }, 1500);
+    });
+  </script>
+</body>
+</html>
